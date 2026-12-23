@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "Publications by project"
+title: "Publications"
 permalink: /publications/
 author_profile: true
 ---
@@ -11,6 +11,13 @@ author_profile: true
 
 {% include base_path %}
 
-{% for post in site.publications reversed %}
+{% assign pubs = site.publications | sort: 'date' | reverse %}
+{% assign current_year = "" %}
+{% for post in pubs %}
+  {% assign post_year = post.date | date: "%Y" %}
+  {% if post_year != current_year %}
+    {% assign current_year = post_year %}
+    <h2>{{ post_year }}</h2>
+  {% endif %}
   {% include archive-single.html %}
 {% endfor %}
