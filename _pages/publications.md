@@ -19,5 +19,5 @@ You can also find my articles on <u><a href="{{author.googlescholar}}">my Google
 {% assign current_year = post_year %}
 <h2>{{ post_year }}</h2>
 {% endif %}
-{% include archive-single.html %}
+{{ post.content }}
 {% endfor %}
